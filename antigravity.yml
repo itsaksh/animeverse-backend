@@ -1,0 +1,30 @@
+# =============================================
+# antigravity.yml — Antigravity Deployment Config
+# Place this file in your backend/ folder root
+# =============================================
+
+name: animeverse-backend
+
+# Runtime
+runtime: nodejs18
+
+# Entry point
+start: node server.js
+
+# Install command
+install: npm install
+
+# Environment variables
+# Set these in the Antigravity dashboard → your project → Environment
+# DO NOT hardcode secrets here — use the dashboard instead
+env:
+  PORT: 5000
+  NODE_ENV: production
+
+# Health check path
+healthcheck: /
+
+# Auto-scale settings (adjust per your plan)
+scaling:
+  min: 1
+  max: 3
